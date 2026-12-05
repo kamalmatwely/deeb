@@ -254,7 +254,7 @@ if(taskId==='react' || taskId==='bio'){
     const upd=await req.json().catch(()=>({}));
     const msg=upd.message; if(msg?.text?.startsWith('/start')){
       const ref=msg.text.split(' ')[1]||'';
-      await sendTelegram(env, msg.chat.id, `🐺 Welcome to DEEB Desert Wolf!\nMine DEEB, invite friends (5%), complete tasks.\nOpen the app from the menu button.`);
+      await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/sendMessage`, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({chat_id: msg.chat.id, text: 'Welcome to DEEB Desert 🐺\n\nTap below to open the game and start earning DEEB!', reply_markup: {inline_keyboard: [[{text: '🐺 افتح سيرة الديب', web_app: {url: 'https://deeb.kamalmatwely.workers.dev/'}}]]}})});
       if(ref.startsWith('ref_')){ /* referral recorded on first /api/user call */ }
     }
     return json({ok:true});
