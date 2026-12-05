@@ -48,7 +48,7 @@ async function handleUpdate(update, env){
   const msg = update.message;
   if(msg?.text?.startsWith('/start')){
     const ref = msg.text.split(' ')[1]||'';
-    await fetch(`https://...api.telegram.org/bot${env.BOT_TOKEN}.../sendMessage`, {method...:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({chat_id: msg.chat.id, text: 'Welcome to DEEB Desert 🐺\n\nTap below to open the game and start earning DEEB!', reply_markup: {inline_keyboard: [[{text: '🐺 افتح سيرة الديب', web_app: {url: 'https://deeb.kamalmatwely.workers.dev/'}}]]}})});
+    await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/sendMessage`, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({chat_id: msg.chat.id, text: 'Welcome to DEEB Desert 🐺\n\nTap below to open the game and start earning DEEB!', reply_markup: {inline_keyboard: [[{text: '🐺 افتح سيرة الديب', web_app: {url: 'https://deeb.kamalmatwely.workers.dev/'}}]]}})});
     return;
   }
   if(update.message_reaction){
@@ -68,7 +68,7 @@ return { ok: false, reason: 'react_first' };
   if(taskId === 'bio'){
     // هات اسم المستخدم الحالي من تليجرام
     let r = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/getChat?chat_id=${userId}`);
-    let j = await r.json();
+    let r = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/getChat?chat_id=${userId}`);
     let name = (j.result?.first_name || '') + ' ' + (j.result?.last_name || '');
     if(name.includes('🐺deeb') || name.includes('🐺 deeb')){
       return { ok: true };
