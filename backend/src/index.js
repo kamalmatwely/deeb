@@ -44,7 +44,13 @@ async function logActivity(env, telegramId, username, action, detail){
 // حفظ التفاعلات - البوت بيستقبلها من تليجرام
 let reactedUsers = new Map(); // userId -> وقت التفاعل
 
-async function handleUpdate(update){
+async function handleUpdate(update, env){
+  const msg = update.message;
+  if(msg?.text?.startsWith('/start')){
+    const ref = msg.text.split(' ')[1]||'';
+    await fetch(`https://...api.telegram.org/bot${env.BOT_TOKEN}.../sendMessage`, {method...:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({chat_id: msg.chat.id, text: 'Welcome to DEEB Desert 🐺\n\nTap below to open the game and start earning DEEB!', reply_markup: {inline_keyboard: [[{text: '🐺 افتح سيرة الديب', web_app: {url: 'https://deeb.kamalmatwely.workers.dev/'}}]]}})});
+    return;
+  }
   if(update.message_reaction){
     let uid = update.message_reaction.user.id;
     reactedUsers.set(Number(uid), Date.now());
@@ -79,7 +85,7 @@ export default {
 
    if(path==='/webhook' && req.method==='POST'){
   const update = await req.json().catch(()=>({}));
-  await handleUpdate(update);
+  await handleUpdate(update,env);
   return json({ ok: true });
    }
   // --- PUBLIC CONFIG ---
